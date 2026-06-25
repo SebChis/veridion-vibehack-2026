@@ -3,8 +3,11 @@ import json
 import ast
 
 def parse_address(address_field):
-    if pd.isna(address_field):
+    if address_field is None:
         return None
+    if isinstance(address_field, float) and pd.isna(address_field):
+        return None
+        
     if isinstance(address_field, dict):
         addr_dict = address_field
     elif isinstance(address_field, str):
@@ -20,8 +23,15 @@ def parse_address(address_field):
     return addr_dict.get('country_code') or addr_dict.get('country_name')
 
 def parse_naics(naics_field):
-    if pd.isna(naics_field):
+    # Verificăm dacă e listă INAINTE de pd.isna pentru a evita eroarea de Ambiguous Truth Value
+    if isinstance(naics_field, list):
+        return [parse_naics(item) for item in naics_field if item is not None]
+    
+    if naics_field is None:
         return None
+    if isinstance(naics_field, float) and pd.isna(naics_field):
+        return None
+        
     if isinstance(naics_field, dict):
         return naics_field
     if isinstance(naics_field, str):
@@ -32,8 +42,6 @@ def parse_naics(naics_field):
                 return ast.literal_eval(naics_field)
             except:
                 return None
-    if isinstance(naics_field, list):
-        return [parse_naics(item) for item in naics_field if item is not None]
     return None
 
 def deduplicate_companies(df):
