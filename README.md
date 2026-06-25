@@ -76,7 +76,7 @@ Re-evaluates top candidates from the retrieval stage and assigns precise relevan
 
 Fast and responsive web interface built with Streamlit.
 
-## ⚙️ Installation & Usage
+##  Installation & Usage
 
 Follow these steps to run the engine locally.
 
