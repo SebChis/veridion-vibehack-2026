@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+torch
+faiss-cpu
+sentence-transformers
+rank-bm25
+scikit-learn
+nltk
+pyroaring
